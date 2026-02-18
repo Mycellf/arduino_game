@@ -262,8 +262,8 @@ void updateBlockCatchGame(BlockCatchGame& game, int8_t input_x, int8_t input_y) 
         game.position = old_position;
       } else {
         lcd.setCursor(old_position >> 1, old_position & 1);
-        if (game.next_block.exists && game.next_block.parts[old_position] == 1) {
-          lcd.write('.');
+        if (game.next_block.exists && game.next_block.parts[old_position] != 1) {
+          lcd.write('_');
         } else {
           lcd.write(' ');
         }
